@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Projects - Aditya Shrivastav</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .hover-lift {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .hover-lift:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        .nav-link {
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: #2563eb;
+            transition: width 0.3s ease-in-out;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 font-sans text-slate-800 antialiased selection:bg-blue-500 selection:text-white">
+
+    <nav class="bg-white/80 backdrop-blur-md shadow-sm border-b border-slate-100 sticky top-0 z-50 px-6 md:px-16 py-4 flex justify-between items-center transition-all duration-300">
+        <a href="index.html" class="flex items-center space-x-2 group cursor-pointer">
+            <div class="flex space-x-1 group-hover:rotate-12 transition-transform duration-300">
+                <span class="w-1.5 h-6 bg-blue-600 rounded-full"></span>
+                <span class="w-1.5 h-6 bg-blue-600 rounded-full"></span>
+            </div>
+            <span class="font-bold text-xl tracking-tight text-slate-900 group-hover:text-blue-600 transition">AS.</span>
+        </a>
+        <div class="hidden md:flex space-x-8 text-sm font-medium text-slate-600 ml-auto">
+            <a href="index.html#home" class="nav-link hover:text-blue-600 transition duration-300">Home</a>
+            <a href="index.html#about" class="nav-link hover:text-blue-600 transition duration-300">About</a>
+            <a href="index.html#skills" class="nav-link hover:text-blue-600 transition duration-300">Skills</a>
+            <a href="projects.html" class="text-blue-600 font-semibold transition duration-300">Projects</a>
+            <a href="index.html#experience" class="nav-link hover:text-blue-600 transition duration-300">Experience</a>
+            <a href="index.html#contact" class="nav-link hover:text-blue-600 transition duration-300">Contact</a>
+        </div>
+    </nav>
+
+    <section class="py-20 px-6 md:px-16 text-center bg-gradient-to-b from-blue-50/40 to-white">
+        <h1 class="text-4xl md:text-5xl font-extrabold text-slate-900 tracking-tight mb-4 hover:text-blue-900 transition duration-300">All My Projects</h1>
+        <p class="text-slate-500 max-w-xl mx-auto">A detailed view of all my data analytics and engineering projects, showcasing the tools and methodologies used.</p>
+    </section>
+
+    <section class="py-12 px-6 md:px-16 bg-white">
+        <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8">
+            
+            <div class="hover-lift bg-slate-50 p-8 rounded-2xl border border-slate-200/50 shadow-sm flex flex-col justify-between hover:border-slate-300 transition duration-300">
+                <div>
+                    <span class="px-3 py-1 bg-blue-50 text-blue-600 text-xs font-semibold rounded-md mb-6 inline-block">Data Engineering</span>
+                    <h4 class="text-xl font-bold text-slate-900 mb-4">Enterprise Data Warehouse</h4>
+                    <p class="text-slate-500 text-sm mb-6 leading-relaxed">
+                        Architected a full Medallion Architecture (Bronze -> Silver -> Gold) data warehouse from scratch, significantly improving data availability and reliability for business-critical reporting workflows.
+                    </p>
+                    <ul class="space-y-2 text-xs text-slate-600 mb-6">
+                        <li><i class="fas fa-circle text-[6px] mr-2 text-blue-500"></i> Built Medallion Architecture</li>
+                        <li><i class="fas fa-circle text-[6px] mr-2 text-blue-500"></i> Reduced data latency by 40%</li>
+                        <li><i class="fas fa-circle text-[6px] mr-2 text-blue-500"></i> Designed star schema for analytical queries</li>
+                    </ul>
+                </div>
+                <div>
+                    <div class="flex flex-wrap gap-1 mb-6">
+                        <span class="text-[10px] bg-white px-2 py-1 rounded border border-slate-200 text-slate-500">SQL Server</span>
+                        <span class="text-[10px] bg-white px-2 py-1 rounded border border-slate-200 text-slate-500">ETL</span>
+                        <span class="text-[10px] bg-white px-2 py-1 rounded border border-slate-200 text-slate-500">SSIS</span>
+                    </div>
+                    <a href="data_warehouse.html" class="text-sm text-blue-600 font-semibold hover:text-blue-800 flex items-center space-x-2 transition">
+                        <span>View Project</span> <i class="fas fa-arrow-right text-xs"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="hover-lift bg-slate-50 p-8 rounded-2xl border border-slate-200/50 shadow-sm flex flex-col justify-between hover:border-slate-300 transition duration-300">
+                <div>
+                    <span class="px-3 py-1 bg-blue-50 text-blue-600 text-xs font-semibold rounded-md mb-6 inline-block">Power BI</span>
+                    <h4 class="text-xl font-bold text-slate-900 mb-4">AdventureWorks Power BI Dashboard</h4>
+                    <p class="text-slate-500 text-sm mb-6 leading-relaxed">
+                        A multi-page Power BI dashboard built on the AdventureWorks dataset — covering sales performance, customer behavior, and product analysis.
+                    </p>
+                    <ul class="space-y-2 text-xs text-slate-600 mb-6">
+                        <li><i class="fas fa-circle text-[6px] mr-2 text-blue-500"></i> Revenue trended consistently upward after mid-2021.</li>
+                        <li><i class="fas fa-circle text-[6px] mr-2 text-blue-500"></i> Accessories had the highest order volume across all categories.</li>
+                        <li><i class="fas fa-circle text-[6px] mr-2 text-blue-500"></i> Overall return rate is low at ~2.2%, but a handful of products sit above 3%.</li>
+                    </ul>
+                </div>
+                <div>
+                    <div class="flex flex-wrap gap-1 mb-6">
+                        <span class="text-[10px] bg-white px-2 py-1 rounded border border-slate-200 text-slate-500">Power BI Desktop</span>
+                        <span class="text-[10px] bg-white px-2 py-1 rounded border border-slate-200 text-slate-500">DAX</span>
+                        <span class="text-[10px] bg-white px-2 py-1 rounded border border-slate-200 text-slate-500">Excel/CSV</span>
+                    </div>
+                    <a href="adventureworks.html" class="text-sm text-blue-600 font-semibold hover:text-blue-800 flex items-center space-x-2 transition">
+                        <span>View Project</span> <i class="fas fa-arrow-right text-xs"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="hover-lift bg-slate-50 p-8 rounded-2xl border border-slate-200/50 shadow-sm flex flex-col justify-between hover:border-slate-300 transition duration-300">
+                <div>
+                    <span class="px-3 py-1 bg-amber-50 text-amber-600 text-xs font-semibold rounded-md mb-6 inline-block">Business Intelligence</span>
+                    <h4 class="text-xl font-bold text-slate-900 mb-4">Call Center Performance Dashboard</h4>
+                    <p class="text-slate-500 text-sm mb-6 leading-relaxed">
+                        A portfolio project analyzing call center operations — built entirely in Microsoft Excel.
+                    </p>
+                    <ul class="space-y-2 text-xs text-slate-600 mb-6">
+                        <li><i class="fas fa-circle text-[6px] mr-2 text-amber-500"></i> Cleveland had the highest call volume of any region.</li>
+                        <li><i class="fas fa-circle text-[6px] mr-2 text-amber-500"></i> Call activity peaks in March–April.</li>
+                        <li><i class="fas fa-circle text-[6px] mr-2 text-amber-500"></i> Most ratings land at 4/5.</li>
+                    </ul>
+                </div>
+                <div>
+                    <div class="flex flex-wrap gap-1 mb-6">
+                        <span class="text-[10px] bg-white px-2 py-1 rounded border border-slate-200 text-slate-500">Microsoft Excel</span>
+                        <span class="text-[10px] bg-white px-2 py-1 rounded border border-slate-200 text-slate-500">Pivot Tables</span>
+                        <span class="text-[10px] bg-white px-2 py-1 rounded border border-slate-200 text-slate-500">Charts</span>
+                    </div>
+                    <a href="callcentre.html" class="text-sm text-blue-600 font-semibold hover:text-blue-800 flex items-center space-x-2 transition">
+                        <span>View Project</span> <i class="fas fa-arrow-right text-xs"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="hover-lift bg-slate-50 p-8 rounded-2xl border border-slate-200/50 shadow-sm flex flex-col justify-between hover:border-slate-300 transition duration-300">
+                <div>
+                    <span class="px-3 py-1 bg-emerald-50 text-emerald-600 text-xs font-semibold rounded-md mb-6 inline-block">Sales Analytics</span>
+                    <h4 class="text-xl font-bold text-slate-900 mb-4">Sales Analytics Dashboard</h4>
+                    <p class="text-slate-500 text-sm mb-6 leading-relaxed">
+                        An interactive sales dashboard built in Excel — tracking revenue, product performance, and referral channels across 2023–2025.
+                    </p>
+                    <ul class="space-y-2 text-xs text-slate-600 mb-6">
+                        <li><i class="fas fa-circle text-[6px] mr-2 text-emerald-500"></i> Printers were the top revenue driver in 2023.</li>
+                        <li><i class="fas fa-circle text-[6px] mr-2 text-emerald-500"></i> Product contribution dropped noticeably in 2025.</li>
+                        <li><i class="fas fa-circle text-[6px] mr-2 text-emerald-500"></i> Instagram is the highest-performing referral channel.</li>
+                    </ul>
+                </div>
+                <div>
+                    <div class="flex flex-wrap gap-1 mb-6">
+                        <span class="text-[10px] bg-white px-2 py-1 rounded border border-slate-200 text-slate-500">Microsoft Excel</span>
+                        <span class="text-[10px] bg-white px-2 py-1 rounded border border-slate-200 text-slate-500">Pivot Tables</span>
+                        <span class="text-[10px] bg-white px-2 py-1 rounded border border-slate-200 text-slate-500">Data Cleaning</span>
+                    </div>
+                    <a href="sales_analytics.html" class="text-sm text-blue-600 font-semibold hover:text-blue-800 flex items-center space-x-2 transition">
+                        <span>View Project</span> <i class="fas fa-arrow-right text-xs"></i>
+                    </a>
+                </div>
+            </div>
+            
+        </div>
+    </section>
+
+    <footer class="bg-slate-900 text-slate-400 py-12 px-6 md:px-16 border-t border-slate-800">
+        <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div>
+                <div class="flex items-center space-x-2 mb-4">
+                    <span class="w-2 h-6 bg-blue-600 rounded-full"></span>
+                    <span class="font-bold text-white text-xl">Aditya Shrivastav</span>
+                </div>
+                <p class="text-sm max-w-xs leading-relaxed">Data Analyst turning complex data into clear, actionable insights. Open to new opportunities.</p>
+            </div>
+            <div>
+                <h5 class="text-white font-semibold text-sm mb-4">QUICK LINKS</h5>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="index.html#home" class="hover:text-white transition">Home</a></li>
+                    <li><a href="index.html#about" class="hover:text-white transition">About</a></li>
+                    <li><a href="index.html#skills" class="hover:text-white transition">Skills</a></li>
+                    <li><a href="projects.html" class="text-blue-500 transition">My Projects</a></li>
+                    <li><a href="index.html#experience" class="hover:text-white transition">Experience</a></li>
+                    <li><a href="index.html#contact" class="hover:text-white transition">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5 class="text-white font-semibold text-sm mb-4">GET IN TOUCH</h5>
+                <p class="text-sm mb-2"><i class="fas fa-envelope mr-2 text-blue-500"></i> luckyadityashri01@gmail.com</p>
+                <div class="text-xs text-slate-600 mt-6 flex justify-between items-center border-t border-slate-800 pt-6">
+                    <span>&copy; 2026 Aditya Shrivastav. All rights reserved.</span>
+                    <span class="text-blue-400">Built with data storytelling</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enterprise Data Warehouse - Aditya Shrivastav</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .hover-lift {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .hover-lift:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 font-sans text-slate-800 antialiased selection:bg-blue-500 selection:text-white">
+
+    <nav class="bg-white/80 backdrop-blur-md shadow-sm border-b border-slate-100 sticky top-0 z-50 px-6 md:px-16 py-4 flex justify-between items-center transition-all duration-300">
+        <a href="index.html" class="flex items-center space-x-2 group cursor-pointer">
+            <div class="flex space-x-1">
+                <span class="w-1.5 h-6 bg-blue-600 rounded-full"></span>
+                <span class="w-1.5 h-6 bg-blue-600 rounded-full"></span>
+            </div>
+            <span class="font-bold text-xl tracking-tight text-slate-900 group-hover:text-blue-600 transition">AS.</span>
+        </a>
+        <div class="hidden md:flex space-x-8 text-sm font-medium text-slate-600 ml-auto">
+            <a href="index.html#home" class="hover:text-blue-600 transition duration-300">Home</a>
+            <a href="index.html#about" class="hover:text-blue-600 transition duration-300">About</a>
+            <a href="index.html#skills" class="hover:text-blue-600 transition duration-300">Skills</a>
+            <a href="projects.html" class="text-blue-600 font-semibold transition duration-300">My Projects</a>
+            <a href="index.html#experience" class="hover:text-blue-600 transition duration-300">Experience</a>
+            <a href="index.html#contact" class="hover:text-blue-600 transition duration-300">Contact</a>
+        </div>
+    </nav>
+
+    <section class="py-20 px-6 md:px-16 bg-gradient-to-b from-blue-50/40 to-white text-center">
+        <span class="px-3 py-1 bg-blue-50 text-blue-600 text-xs font-semibold rounded-md mb-4 inline-block">Data Engineering</span>
+        <h1 class="text-4xl md:text-5xl font-extrabold text-slate-900 tracking-tight mb-4">Enterprise Data Warehouse</h1>
+        <p class="text-slate-500 max-w-2xl mx-auto">Design and implementation of a modern data warehouse system using Medallion Architecture principles.</p>
+    </section>
+
+    <section class="py-12 px-6 md:px-16 bg-white">
+        <div class="max-w-4xl mx-auto">
+            <div class="mb-12">
+                <h3 class="text-2xl font-bold text-slate-900 mb-4">Overview</h3>
+                <p class="text-slate-600 leading-relaxed mb-4">
+                    This project demonstrates the design and implementation of a modern Data Warehouse using the Medallion Architecture approach (Bronze, Silver, and Gold layers). The warehouse integrates data from multiple source systems including CRM and ERP systems, processes the data through ETL pipelines, and creates analytical models for business intelligence and reporting.
+                </p>
+                <p class="text-slate-600 leading-relaxed">
+                    The project pipeline focuses on data ingestion from CSV files, cleaning and standardization, star schema modeling, and analytical querying.
+                </p>
+            </div>
+
+            <div class="mb-12 border-t border-slate-100 pt-8">
+                <h3 class="text-2xl font-bold text-slate-900 mb-6">System Architecture & Design</h3>
+                
+                <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200/60 mb-8">
+                    <h4 class="text-lg font-bold text-slate-900 mb-3">Data Warehouse Architecture</h4>
+                    <p class="text-sm text-slate-500 mb-4">Displays the layered Medallion Architecture from the Bronze raw storage to the business-ready analytical layer.</p>
+                    <img src="images/archetecturewarehouse.drawio.png" alt="Architecture Diagram" class="w-full rounded-xl shadow-md border border-slate-200/60">
+                </div>
+
+                <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200/60 mb-8">
+                    <h4 class="text-lg font-bold text-slate-900 mb-3">Data Flow Diagram</h4>
+                    <p class="text-sm text-slate-500 mb-4">Follows the flow of data from CRM/ERP folders through ingestion, cleaning, and modeling.</p>
+                    <img src="images/dataflow.drawio.png" alt="Data Flow Diagram" class="w-full rounded-xl shadow-md border border-slate-200/60">
+                </div>
+
+                <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200/60">
+                    <h4 class="text-lg font-bold text-slate-900 mb-3">Star Schema Design</h4>
+                    <p class="text-sm text-slate-500 mb-4">Implements a Star Schema linking the fact table (`gold.fact_sales`) with dimension tables.</p>
+                    <img src="images/starschemaofwarehouse.drawio.png" alt="Star Schema Diagram" class="w-full rounded-xl shadow-md border border-slate-200/60">
+                </div>
+            </div>
+
+            <div class="mb-12 border-t border-slate-100 pt-8">
+                <h3 class="text-2xl font-bold text-slate-900 mb-6">Medallion Architecture Layers</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200/60 flex flex-col justify-between">
+                        <div>
+                            <span class="px-2 py-1 bg-red-50 text-red-600 text-xs font-semibold rounded-md mb-4 inline-block">Bronze Layer</span>
+                            <h4 class="text-lg font-bold text-slate-900 mb-3">Raw Storage</h4>
+                            <ul class="space-y-2 text-xs text-slate-600 list-disc pl-4">
+                                <li>Stores raw data from source systems.</li>
+                                <li>No transformations applied.</li>
+                                <li>Full batch loading process.</li>
+                                <li>Acts as the raw historical storage layer.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200/60 flex flex-col justify-between">
+                        <div>
+                            <span class="px-2 py-1 bg-blue-50 text-blue-600 text-xs font-semibold rounded-md mb-4 inline-block">Silver Layer</span>
+                            <h4 class="text-lg font-bold text-slate-900 mb-3">Cleaning & Transform</h4>
+                            <ul class="space-y-2 text-xs text-slate-600 list-disc pl-4">
+                                <li>Performs data cleaning and transformation.</li>
+                                <li>Standardizes inconsistent values.</li>
+                                <li>Handles null values and formatting issues.</li>
+                                <li>Creates derived and enriched datasets.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200/60 flex flex-col justify-between">
+                        <div>
+                            <span class="px-2 py-1 bg-green-50 text-green-600 text-xs font-semibold rounded-md mb-4 inline-block">Gold Layer</span>
+                            <h4 class="text-lg font-bold text-slate-900 mb-3">Business Model</h4>
+                            <ul class="space-y-2 text-xs text-slate-600 list-disc pl-4">
+                                <li>Creates business-ready analytical models.</li>
+                                <li>Implements Star Schema design.</li>
+                                <li>Contains Fact and Dimension tables.</li>
+                                <li>Optimized for BI reporting and SQL analytics.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+                <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200/60">
+                    <h4 class="text-lg font-bold text-slate-900 mb-3"><i class="fas fa-tasks text-blue-600 mr-2"></i> Key Learnings</h4>
+                    <ul class="space-y-2 text-sm text-slate-600">
+                        <li>• Data Warehouse Design</li>
+                        <li>• Star Schema & Fact/Dimension Tables</li>
+                        <li>• T-SQL transformations</li>
+                        <li>• End-to-end ETL batch processing</li>
+                    </ul>
+                </div>
+                
+                <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200/60">
+                    <h4 class="text-lg font-bold text-slate-900 mb-3"><i class="fas fa-database text-blue-600 mr-2"></i> Integration Sources</h4>
+                    <ul class="space-y-2 text-sm text-slate-600">
+                        <li>• CRM Data Sources</li>
+                        <li>• ERP Data Sources</li>
+                        <li>• Location Information and Categories</li>
+                        <li>• Time series analytical analysis</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="mb-12 border-t border-slate-100 pt-8">
+                <h3 class="text-xl font-bold text-slate-900 mb-4">Technologies Used</h3>
+                <div class="flex flex-wrap gap-2">
+                    <span class="px-3 py-1 bg-blue-50 text-blue-600 text-sm font-medium rounded-md">SQL Server</span>
+                    <span class="px-3 py-1 bg-blue-50 text-blue-600 text-sm font-medium rounded-md">T-SQL</span>
+                    <span class="px-3 py-1 bg-blue-50 text-blue-600 text-sm font-medium rounded-md">ETL pipelines</span>
+                    <span class="px-3 py-1 bg-blue-50 text-blue-600 text-sm font-medium rounded-md">Star Schema Modeling</span>
+                </div>
+            </div>
+
+            <div class="text-center">
+                <a href="projects.html" class="px-6 py-3 bg-blue-600 text-white rounded-xl font-medium shadow-md hover:bg-blue-700 transition-all duration-300">
+                    <i class="fas fa-arrow-left mr-2"></i> Back to All Projects
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-slate-900 text-slate-400 py-12 px-6 md:px-16 border-t border-slate-800">
+        <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div>
+                <div class="flex items-center space-x-2 mb-4">
+                    <span class="w-2 h-6 bg-blue-600 rounded-full"></span>
+                    <span class="font-bold text-white text-xl">Aditya Shrivastav</span>
+                </div>
+                <p class="text-sm max-w-xs leading-relaxed">Data Analyst turning complex data into clear, actionable insights. Open to new opportunities.</p>
+            </div>
+            <div>
+                <h5 class="text-white font-semibold text-sm mb-4">QUICK LINKS</h5>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="index.html#home" class="hover:text-white transition">Home</a></li>
+                    <li><a href="index.html#about" class="hover:text-white transition">About</a></li>
+                    <li><a href="index.html#skills" class="hover:text-white transition">Skills</a></li>
+                    <li><a href="projects.html" class="hover:text-white transition">My Projects</a></li>
+                    <li><a href="index.html#experience" class="hover:text-white transition">Experience</a></li>
+                    <li><a href="index.html#contact" class="hover:text-white transition">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5 class="text-white font-semibold text-sm mb-4">GET IN TOUCH</h5>
+                <p class="text-sm mb-2"><i class="fas fa-envelope mr-2 text-blue-500"></i> luckyadityashri01@gmail.com</p>
+                <div class="text-xs text-slate-600 mt-6 flex justify-between items-center border-t border-slate-800 pt-6">
+                    <span>&copy; 2026 Aditya Shrivastav. All rights reserved.</span>
+                    <span class="text-blue-400">Built with data storytelling</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
